@@ -94,12 +94,15 @@
       background-color: var(--burgundy-card);
     }
 
-    @media (max-width: 450px) {
+   @media (max-width: 450px) {
       .invitation-shell {
-        max-width: 100%;
+        width: 390px;
+        max-width: 390px;
+        height: 100dvh;
         max-height: 100dvh;
         border-radius: 0;
         box-shadow: none;
+        zoom: calc(100vw / 390);
       }
     }
 

@@ -94,15 +94,12 @@
       background-color: var(--burgundy-card);
     }
 
-   @media (max-width: 450px) {
+    @media (max-width: 450px) {
       .invitation-shell {
-        width: 390px;
-        max-width: 390px;
-        height: 100dvh;
+        max-width: 100%;
         max-height: 100dvh;
         border-radius: 0;
         box-shadow: none;
-        zoom: calc(100vw / 390);
       }
     }
 
@@ -417,9 +414,9 @@
        6. STAGE 3: BURGUNDY ARCH INVITATION CARD & LOOPING BOWLING ANIMATION
        ========================================================================== */
     #stage-3 {
-      padding: 14px 26px 52px;
+      padding: 12px 14px 48px;
       background-color: var(--burgundy-card);
-      justify-content: flex-end;
+      justify-content: center;
       transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
                   visibility 1.05s;
@@ -439,43 +436,40 @@
       background-position: 0 0, 9px 13px, 21px 5px;
     }
 
-    /* Sharp 90-degree Rectangular White U-Frame (Open top, collinear with curved text) */
+    /* Unified 360x650 Proportional Stage 3 Canvas (Locks Arch & U-Frame 1:1 on All Viewports) */
     .arch-frame {
       position: relative;
       width: 100%;
-      height: calc(100% - 178px);
-      margin-top: 178px;
-      border-left: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-right: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-top: none;
-      border-radius: 0;
-      padding: 6px 18px 16px;
+      height: 100%;
+      max-width: 382px;
+      max-height: 690px;
+      aspect-ratio: 360 / 650;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      padding: 13.5% 8% 4.5%;
       z-index: 3;
       color: var(--white);
       text-align: center;
       overflow: visible;
     }
 
-    /* Unified 1:1 Proportional Semicircle Text Arch Locked to U-Frame Borders */
-    .arch-header-svg {
+    /* Single Unified SVG Containing Both Semicircle Text Arch & Sharp 90-deg U-Frame */
+    .unified-arch-svg {
       position: absolute;
-      left: -1.5px;
-      top: -185px;
-      width: calc(100% + 3px);
-      height: auto;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       display: block;
       overflow: visible;
       pointer-events: none;
+      z-index: 1;
     }
 
     .arch-curved-text {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9.6px;
+      font-size: 9.4px;
       font-weight: 700;
       fill: var(--white);
       text-transform: uppercase;
@@ -484,10 +478,11 @@
     /* Continuous Looping Hand-Drawn White Outline Bowling Strike Illustration */
     .bowling-stage-box {
       position: relative;
-      width: 224px;
-      height: 104px;
-      margin-top: -118px;
-      margin-bottom: 4px;
+      z-index: 2;
+      width: 62%;
+      aspect-ratio: 240 / 114;
+      margin-top: 0;
+      margin-bottom: 2px;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -524,11 +519,13 @@
 
     /* Staggered Kinetic Invitation Typography */
     .invite-copy-block {
+      position: relative;
+      z-index: 2;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex: 1;
       justify-content: space-evenly;
     }
@@ -551,9 +548,9 @@
     #stage-3.active .delay-7 { animation-delay: 1.28s; }
 
     .invite-subhead {
-      font-size: 0.74rem;
+      font-size: clamp(0.66rem, 2.7vw, 0.74rem);
       font-weight: 600;
-      line-height: 1.48;
+      line-height: 1.46;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -581,35 +578,35 @@
 
     .kent-signature-svg {
       position: relative;
-      width: 215px;
-      height: 76px;
+      width: clamp(185px, 50vw, 215px);
+      height: auto;
       overflow: visible;
       filter: drop-shadow(0 0 10px rgba(255, 243, 200, 0.52));
       animation: kentGlowPulse 3.2s ease-in-out infinite;
     }
 
     .invite-turning {
-      font-size: 0.78rem;
+      font-size: clamp(0.7rem, 2.9vw, 0.78rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     .dotted-divider {
-      width: 82%;
+      width: 84%;
       border: none;
       border-top: 2px dotted rgba(255, 255, 255, 0.82);
       margin: 2px 0;
     }
 
     .invite-details {
-      font-size: 0.75rem;
+      font-size: clamp(0.67rem, 2.8vw, 0.75rem);
       font-weight: 600;
-      line-height: 1.54;
+      line-height: 1.52;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 6px;
       transition: background 0.25s ease, transform 0.2s ease;
     }
@@ -624,21 +621,21 @@
     }
 
     .invite-tagline {
-      font-size: 0.62rem;
+      font-size: clamp(0.56rem, 2.35vw, 0.62rem);
       font-weight: 600;
-      line-height: 1.54;
-      letter-spacing: 0.09em;
+      line-height: 1.52;
+      letter-spacing: 0.085em;
       text-transform: uppercase;
-      max-width: 96%;
+      max-width: 98%;
       opacity: 0.96;
     }
 
     .invite-rsvp {
-      font-size: 0.7rem;
+      font-size: clamp(0.62rem, 2.6vw, 0.7rem);
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 3px 8px;
       cursor: pointer;
       transition: opacity 0.25s ease, transform 0.2s ease;
     }
@@ -1126,13 +1123,27 @@
       <div class="burgundy-grain"></div>
 
       <div class="arch-frame">
-        <!-- Uniform 1:1 Semicircle Text Arch Locked Dead-Center Over Left & Right Vertical Borders -->
-        <svg class="arch-header-svg" viewBox="0 0 360 185">
+        <!-- Unified 1:1 SVG: Semicircle Text Arch & Sharp 90-Degree Rectangular U-Frame in Exact Same Coordinate Space -->
+        <svg class="unified-arch-svg" viewBox="0 0 360 650" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <path id="topArchCurve" d="M 0.75,177 A 179.25,170 0 0,1 359.25,177" fill="none" />
+            <!-- Semicircle path starting at x=18, y=176 and ending at x=342, y=176 (10px above vertical lines) -->
+            <path id="topArchCurve" d="M 18,176 A 162,162 0 0,1 342,176" fill="none" />
           </defs>
+
+          <!-- Sharp 90-degree Rectangular White U-Frame (Open top, collinear at x=18 and x=342) -->
+          <polyline
+            points="18,186 18,636 342,636 342,186"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+            stroke-opacity="0.92"
+            stroke-linecap="square"
+            stroke-linejoin="miter"
+          />
+
+          <!-- Curved Uppercase Header Text Locked Dead-Center Above Left & Right Vertical Lines -->
           <text class="arch-curved-text" dominant-baseline="central">
-            <textPath href="#topArchCurve" startOffset="50%" text-anchor="middle" textLength="532" lengthAdjust="spacing">
+            <textPath href="#topArchCurve" startOffset="50%" text-anchor="middle" textLength="496" lengthAdjust="spacing">
               CHEERS TO EIGHTEEN YEARS, COUNTLESS MEMORIES, AND THE BEST THAT’S YET TO COME
             </textPath>
           </text>
